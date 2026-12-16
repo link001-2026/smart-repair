@@ -19,7 +19,7 @@ export default function NavBar() {
       setReady(true);
     });
     const sub = supabase.auth.onAuthStateChange((_event, session) => {
-      setEmail(session?.session?.user?.email || '');
+      setEmail(session?.user?.email || '');
     });
     return () => sub.data.subscription.unsubscribe();
   }, []);
